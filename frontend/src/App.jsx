@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import './App.css'
+import ReportPage from './ReportPage'
 
 // Page placeholders — each will be replaced in later phases
 function Home() {
@@ -39,7 +40,7 @@ export default function App() {
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/report" element={<Placeholder name="Citizen Reporting" />} />
+          <Route path="/report" element={<ReportPage />} />
           <Route path="/map" element={<Placeholder name="Incident Map" />} />
           <Route path="/dashboard" element={<Placeholder name="Authority Dashboard" />} />
           <Route path="/engineers" element={<Placeholder name="Engineering Marketplace" />} />

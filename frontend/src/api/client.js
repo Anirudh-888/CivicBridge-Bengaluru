@@ -47,5 +47,37 @@ export function getSessionToken() {
 export const checkHealth = () => api.get('/health')
 
 // ---------------------------------------------------------------------------
-// Additional endpoint functions will be added in subsequent phases.
+// Reports  (Phase 3)
 // ---------------------------------------------------------------------------
+
+/**
+ * Submit a new civic report.
+ * Sends multipart/form-data so an optional photo can be included.
+ *
+ * @param {object} data - { category, title, description, latitude, longitude, address_text }
+ * @param {File|null} photo - optional image file
+ * @returns {Promise} axios response
+ */
+export function submitReport(data, photo = null) {
+  const form = new FormData()
+  form.append('session_token', getSessionToken())
+  form.append('category', data.category)
+  form.append('title', data.title)
+  if (data.description) form.append('description', data.description)
+  form.append('latitude', String(data.latitude))
+  form.append('longitude', String(data.longitude))
+  if (data.address_text) form.append('address_text', data.address_text)
+  if (photo) form.append('photo', photo)
+
+  return api.post('/api/reports', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  })
+}
+
+/**
+ * Fetch the list of submitted reports (newest first).
+ * @returns {Promise} axios response whose .data is an array of ReportRead objects
+ */
+export function fetchReports() {
+  return api.get('/api/reports')
+}

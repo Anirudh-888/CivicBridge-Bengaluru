@@ -8,12 +8,12 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     # Database
-    database_url: str = "postgresql://civicbridge:civicbridge@localhost:5432/civicbridge"
+    database_url: str = "postgresql+psycopg2://civicbridge:civicbridge@localhost:5432/civicbridge"
 
-    # Upload storage — local filesystem for this prototype
+    # Upload storage â€” local filesystem for this prototype
     upload_dir: str = "uploads"
 
-    # CORS — comma-separated list of allowed origins
+    # CORS â€” comma-separated list of allowed origins
     allowed_origins: str = "http://localhost:5173"
 
     # Application
@@ -27,3 +27,4 @@ class Settings(BaseSettings):
 
 # Single shared instance imported everywhere
 settings = Settings()
+
