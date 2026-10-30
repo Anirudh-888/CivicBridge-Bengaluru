@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  db:
+    # postgis/postgis includes both PostgreSQL and the PostGIS extension.
+    # This saves you from having to install PostGIS manually.
+    image: postgis/postgis:16-3.4
+    container_name: civicbridge_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: civicbridge
+      POSTGRES_USER: civicbridge
+      POSTGRES_PASSWORD: civicbridge
+    ports:
+      # Exposed on localhost:5432 — accessible by the FastAPI backend running on the host
+      - "5432:5432"
+    volumes:
+      - civicbridge_db_data:/var/lib/postgresql/data
+
+volumes:
+  civicbridge_db_data:
+    # Named volume — data persists between container restarts
