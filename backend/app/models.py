@@ -100,7 +100,7 @@ class User(Base):
     is_active = Column(Boolean, default=True, nullable=False)
 
     # Relationships
-    engineer_profile = relationship("Engineer", back_populates="user", uselist=False)
+    engineer_profile=relationship("Engineer",back_populates="user",foreign_keys="Engineer.user_id",uselist=False)
     reports = relationship("Report", back_populates="submitted_by")
     status_changes = relationship("StatusHistory", back_populates="changed_by_user")
 
