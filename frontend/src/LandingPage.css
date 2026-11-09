@@ -427,8 +427,19 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 18px rgba(0,0,0,.25);
 }
 .hb-cta-secondary:hover { background: rgba(95,17,27,.8); }
-.hb-cta-icon { font-size: 18px; line-height: 1; }
-.hb-cta-arrow { margin-left: auto; font-size: 17px; opacity: .85; }
+/* Solid Karnataka-Themed Portal Button */
+.hb-cta-portal {
+  color: #241505;
+  border: 1px solid #FFE500;
+  background: linear-gradient(105deg, #FFE500, #DA291C);
+  box-shadow: 0 8px 25px rgba(218, 41, 28, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.hb-cta-portal:hover {
+  background: linear-gradient(105deg, #FFF066, #C8102E);
+  box-shadow: 0 12px 30px rgba(255, 229, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+}
 
 /* Floating Nav */
 .hb-floating-nav {
@@ -580,4 +591,43 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+/* Heliri Bengaluru Shared Inner Pages Design System - Karnataka Theme */
+.hb-page-container,
+.hb-login-container,
+.hb-dashboard-container {
+  min-height: 100vh;
+  width: 100%;
+  background: 
+    radial-gradient(circle at 10% 15%, rgba(218, 41, 28, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 90% 85%, rgba(255, 229, 0, 0.16) 0%, transparent 50%),
+    linear-gradient(135deg, #1f0508 0%, #100609 40%, #090608 100%);
+  color: #fff7e8;
+  font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Karnataka Flag Top Hairline Accents for Cards */
+.hb-card,
+.hb-login-card,
+.hb-dashboard-card {
+  background: rgba(22, 9, 13, 0.92);
+  border: 1px solid rgba(255, 229, 0, 0.35);
+  border-top: 3px solid #DA291C;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 229, 0, 0.15);
+  position: relative;
+}
+
+.hb-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #DA291C, #FFE500, #138808);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
 }

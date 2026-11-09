@@ -1,0 +1,395 @@
+/* =============================================================================
+   hb-pages.css  --  Heliri Bengaluru  |  Karnataka Flag Design System
+   Palette:  #090608 bg  |  #FFE500 gold  |  #DA291C red  |  #990000 maroon
+   ============================================================================= */
+
+/* Heliri Bengaluru Shared Inner Pages Design System - Karnataka Theme */
+/* Global Karnataka Theme Background for ALL Inner Pages & Dashboards */
+body, 
+#root, 
+.hb-page-container, 
+.hb-login-container, 
+.hb-dashboard-container {
+  min-height: 100vh;
+  width: 100%;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(218, 41, 28, 0.35) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(255, 229, 0, 0.25) 0%, transparent 55%),
+    linear-gradient(135deg, #2b070c 0%, #16080b 45%, #090608 100%) !important;
+  color: #fff7e8;
+  font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Karnataka Flag Top Hairline Accents for Cards across all views */
+.hb-card, 
+.hb-login-card, 
+.hb-dashboard-card {
+  background: rgba(22, 9, 13, 0.92) !important;
+  border: 1px solid rgba(255, 229, 0, 0.35) !important;
+  border-top: 3px solid #DA291C !important;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 229, 0, 0.15);
+  position: relative;
+}
+
+.hb-card::before, 
+.hb-login-card::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #DA291C, #FFE500, #138808);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* Karnataka Flag Top Hairline Accents for Cards */
+.hb-card {
+  background: rgba(22, 9, 13, 0.92);
+  border: 1px solid rgba(255, 229, 0, 0.35);
+  border-top: 3px solid #DA291C;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 229, 0, 0.15);
+  position: relative;
+}
+   .hb-page {
+  --hb-bg:      #090608;
+  --hb-maroon:  #990000;
+  --hb-red:     #DA291C;
+  --hb-gold:    #FFE500;
+  --hb-cream:   #fff7e8;
+  --hb-muted:   rgba(255,247,232,0.45);
+  --hb-border:  rgba(255,229,0,0.18);
+  --hb-grad:    linear-gradient(135deg, #DA291C 0%, #990000 45%, #FFE500 100%);
+  min-height: 100vh;
+  background: var(--hb-bg);
+  color: var(--hb-cream);
+  font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif;
+}
+
+/* ── Ambient glow layers (Karnataka flag red + gold) ── */
+.hb-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 35% at 5% 10%,  rgba(153,0,0,0.22)    0%, transparent 70%),
+    radial-gradient(ellipse 40% 30% at 95% 90%, rgba(255,229,0,0.08)  0%, transparent 65%);
+  z-index: 0;
+}
+
+/* ── Header ── */
+.hb-page-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.5rem;
+  background: rgba(9,6,8,0.96);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #990000 0%, #DA291C 35%, #FFE500 65%, #990000 100%) 1;
+}
+.hb-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: 1px solid rgba(255,229,0,0.28);
+  color: #FFE500;
+  border-radius: 999px;
+  padding: 0.28rem 0.85rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+.hb-back-btn:hover { background: rgba(255,229,0,0.07); border-color: rgba(255,229,0,0.5); }
+.hb-page-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFE500;
+  letter-spacing: 0.5px;
+}
+.hb-page-subtitle {
+  font-size: 0.78rem;
+  color: var(--hb-muted);
+  margin-left: auto;
+}
+
+/* ── Cards ── */
+.hb-card {
+  background: rgba(255,255,255,0.038);
+  border: 1px solid rgba(255,229,0,0.16);
+  border-radius: 12px;
+  padding: 1.4rem;
+  position: relative;
+}
+/* Gradient top-edge accent */
+.hb-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 12px; right: 12px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(218,41,28,0.5), rgba(255,229,0,0.6), rgba(218,41,28,0.5), transparent);
+  border-radius: 1px;
+}
+.hb-card.hb-card-red  { border-color: rgba(218,41,28,0.3); }
+.hb-card.hb-card-gold { border-color: rgba(255,229,0,0.3); }
+
+/* ── Section label ── */
+.hb-section-label {
+  font-size: 0.68rem;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #FFE500;
+  margin-bottom: 0.65rem;
+  opacity: 0.72;
+}
+
+/* ── Form inputs ── */
+.hb-input, .hb-select, .hb-textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.055);
+  border: 1px solid rgba(255,229,0,0.2);
+  border-radius: 8px;
+  color: var(--hb-cream);
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.62rem 0.9rem;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+.hb-input::placeholder, .hb-textarea::placeholder { color: rgba(255,247,232,0.3); }
+.hb-input:focus, .hb-select:focus, .hb-textarea:focus {
+  border-color: #FFE500;
+  background: rgba(255,229,0,0.05);
+  box-shadow: 0 0 0 2px rgba(255,229,0,0.12);
+}
+.hb-select option { background: #1a0608; color: var(--hb-cream); }
+.hb-textarea { resize: vertical; min-height: 90px; }
+.hb-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255,247,232,0.72);
+  margin-bottom: 0.32rem;
+}
+.hb-field { margin-bottom: 1rem; }
+.hb-field-error { font-size: 0.73rem; color: #f87171; margin-top: 0.22rem; }
+
+/* ── Buttons ── */
+.hb-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #FFE500 0%, #e6cc00 100%);
+  color: #090608;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.68rem 1.7rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  font-family: inherit;
+  box-shadow: 0 3px 14px rgba(255,229,0,0.28);
+}
+.hb-btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 22px rgba(255,229,0,0.38);
+  filter: brightness(1.06);
+}
+.hb-btn-primary:active:not(:disabled) { transform: translateY(0); }
+.hb-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.hb-btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #DA291C 0%, #b82215 100%);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.62rem 1.4rem;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+  box-shadow: 0 3px 12px rgba(218,41,28,0.3);
+}
+.hb-btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 18px rgba(218,41,28,0.45);
+}
+.hb-btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.hb-btn-ghost {
+  background: none;
+  border: 1px solid rgba(255,229,0,0.32);
+  color: #FFE500;
+  border-radius: 999px;
+  padding: 0.52rem 1.2rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+.hb-btn-ghost:hover { background: rgba(255,229,0,0.07); border-color: rgba(255,229,0,0.55); }
+
+.hb-btn-outline-red {
+  background: none;
+  border: 1px solid rgba(218,41,28,0.4);
+  color: #f87171;
+  border-radius: 999px;
+  padding: 0.52rem 1.2rem;
+  font-size: 0.86rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+.hb-btn-outline-red:hover { background: rgba(218,41,28,0.1); }
+
+/* ── Status badges ── */
+.hb-badge {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.hb-badge-gold   { background: rgba(255,229,0,0.13);  color: #FFE500; border: 1px solid rgba(255,229,0,0.28); }
+.hb-badge-yellow { background: rgba(255,229,0,0.13);  color: #FFE500; border: 1px solid rgba(255,229,0,0.28); }
+.hb-badge-green  { background: rgba(34,197,94,0.13);  color: #4ade80; border: 1px solid rgba(34,197,94,0.28); }
+.hb-badge-red    { background: rgba(218,41,28,0.14);  color: #f87171; border: 1px solid rgba(218,41,28,0.28); }
+.hb-badge-muted  { background: rgba(255,255,255,0.07); color: var(--hb-muted); border: 1px solid rgba(255,255,255,0.1); }
+.hb-badge-blue   { background: rgba(96,165,250,0.13); color: #93c5fd; border: 1px solid rgba(96,165,250,0.28); }
+
+/* ── Divider ── */
+.hb-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(218,41,28,0.3), rgba(255,229,0,0.25), rgba(218,41,28,0.3), transparent);
+  margin: 1.1rem 0;
+}
+
+/* ── Metric card ── */
+.hb-metric { display: flex; flex-direction: column; gap: 0.18rem; }
+.hb-metric-value { font-size: 1.75rem; font-weight: 800; color: #FFE500; line-height: 1; }
+.hb-metric-label { font-size: 0.72rem; color: var(--hb-muted); }
+
+/* ── Glow variants ── */
+.hb-glow-red  { box-shadow: 0 0 32px rgba(218,41,28,0.12) inset, 0 2px 20px rgba(218,41,28,0.06); }
+.hb-glow-gold { box-shadow: 0 0 32px rgba(255,229,0,0.08) inset, 0 2px 20px rgba(255,229,0,0.05); }
+
+/* ── Flag stripe accent (decorative top bar) ── */
+.hb-flag-stripe {
+  height: 3px;
+  background: linear-gradient(90deg,
+    #DA291C 0%, #DA291C 33.3%,
+    #FFE500 33.3%, #FFE500 66.6%,
+    #006400 66.6%, #006400 100%
+  );
+  width: 100%;
+}
+
+/* ── Table ── */
+.hb-table { width: 100%; border-collapse: collapse; }
+.hb-table th {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--hb-muted);
+  padding: 0 0.4rem 0.55rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,229,0,0.1);
+  text-align: left;
+}
+.hb-table td {
+  padding: 0.65rem 0.4rem;
+  font-size: 0.88rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: middle;
+}
+.hb-table tr:hover td { background: rgba(255,229,0,0.025); }
+
+/* ── Tab bar ── */
+.hb-tabs { display: flex; border-bottom: 1px solid rgba(255,229,0,0.1); margin-bottom: 1.2rem; gap: 0; }
+.hb-tab {
+  background: none; border: none; cursor: pointer;
+  padding: 0.48rem 1.05rem; font-size: 0.84rem; font-weight: 400;
+  color: var(--hb-muted);
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  font-family: inherit;
+}
+.hb-tab:hover   { color: rgba(255,247,232,0.75); }
+.hb-tab.active  { color: #FFE500; font-weight: 700; border-bottom-color: #FFE500; }
+
+/* ── Login card centred layout ── */
+.hb-login-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+.hb-login-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,229,0,0.2);
+  border-radius: 16px;
+  padding: 2.2rem 2rem;
+  box-shadow: 0 0 60px rgba(153,0,0,0.18), 0 0 30px rgba(255,229,0,0.05);
+}
+.hb-login-logo {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+.hb-login-logo-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #FFE500;
+  letter-spacing: 1px;
+}
+.hb-login-logo-sub {
+  font-size: 0.82rem;
+  color: var(--hb-muted);
+  margin-top: 0.2rem;
+}
+
+/* ── Scrollbar ── */
+.hb-page ::-webkit-scrollbar        { width: 5px; height: 5px; }
+.hb-page ::-webkit-scrollbar-track  { background: rgba(255,255,255,0.04); }
+.hb-page ::-webkit-scrollbar-thumb  { background: rgba(255,229,0,0.25); border-radius: 3px; }
+.hb-page ::-webkit-scrollbar-thumb:hover { background: rgba(255,229,0,0.45); }
+
+/* ── Keyframes ── */
+@keyframes hb-spin  { to { transform: rotate(360deg) } }
+@keyframes hb-pulse {
+  0%,100% { box-shadow: 0 0 0 0   rgba(255,229,0,0.25) }
+  50%     { box-shadow: 0 0 0 6px rgba(255,229,0,0) }
+}
+@keyframes hb-fadeIn { from { opacity: 0; transform: translateY(8px) } to { opacity: 1; transform: none } }
+.hb-anim-in { animation: hb-fadeIn 0.3s ease forwards; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .hb-page-header { padding: 0.7rem 1rem; }
+  .hb-card { padding: 1.1rem; }
+  .hb-login-card { padding: 1.5rem 1.2rem; }
+}

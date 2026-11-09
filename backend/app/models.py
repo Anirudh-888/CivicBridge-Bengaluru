@@ -150,6 +150,29 @@ class Department(Base):
     incidents = relationship("Incident", back_populates="department")
 
 
+class MaterialRequest(Base):
+    """
+    Engineer material/quote request for an assignment.
+    Tracks materials needed and quotes submitted for civic repair work.
+    """
+    __tablename__ = "material_requests"
+
+    id = Column(Integer, primary_key=True, index=True)
+    assignment_id = Column(Integer, ForeignKey("assignments.id"), nullable=True)
+    # engineer session token (prototype auth)
+    session_token = Column(String(64), nullable=False, index=True)
+
+    item_name = Column(String(200), nullable=False)
+    quantity = Column(Float, nullable=False, default=1.0)
+    unit = Column(String(50), nullable=True)          # e.g. "bags", "meters", "units"
+    estimated_cost = Column(Float, nullable=True)     # INR
+    vendor_name = Column(String(200), nullable=True)
+    notes = Column(Text, nullable=True)
+
+    status = Column(String(50), nullable=False, default="PENDING")  # PENDING / APPROVED / REJECTED
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
 class Report(Base):
     """
     A single citizen-submitted civic complaint.
@@ -161,15 +184,28 @@ class Report(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     incident_id = Column(Integer, ForeignKey("incidents.id"), nullable=True)
 
+    # Human-readable tracking reference, e.g. HB-2026-84920
+    tracking_ref = Column(String(30), unique=True, nullable=True, index=True)
+
+    # BBMP ward name (free text for prototype)
+    ward = Column(String(150), nullable=True, index=True)
+
+    # Reporter contact info (optional, prototype only)
+    reporter_name = Column(String(100), nullable=True)
+    reporter_phone = Column(String(20), nullable=True)
+
     category = Column(Enum(ComplaintCategory), nullable=False)
     title = Column(String(200), nullable=False)
     description = Column(Text, nullable=True)
 
     # PostGIS geometry: stores longitude, latitude as a geographic point
-    location = Column(Geometry(geometry_type="POINT", srid=4326), nullable=False)
+    location = Column(Geometry(geometry_type="POINT", srid=4326), nullable=True)
     address_text = Column(String(500), nullable=True)  # Human-readable address
 
     photo_paths = Column(Text, nullable=True)  # JSON array of file paths (stored as text)
+
+    # Simple progress status stored directly on report (for MVP status tracking)
+    progress_status = Column(String(50), nullable=False, default="SUBMITTED")
 
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 

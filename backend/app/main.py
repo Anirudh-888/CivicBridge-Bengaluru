@@ -67,10 +67,16 @@ app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads"
 # ---------------------------------------------------------------------------
 # Routers â€” registered here as each phase is implemented
 # ---------------------------------------------------------------------------
-from app.routers import reports  # Phase 3: Citizen Reporting
-app.include_router(reports.router, prefix="/api/reports", tags=["Reports"])
-# from app.routers import incidents, dashboard, engineers, verification, analytics
-# (uncomment each router as it is built in subsequent phases)
+from app.routers import reports           # Phase 3: Citizen Reporting
+from app.routers import material_requests # Phase 3+: Engineer material workflow
+from app.routers import auth              # Role-based auth (prototype)
+from app.routers import admin             # Admin / fund allocation portal
+
+app.include_router(reports.router,           prefix="/api/reports",           tags=["Reports"])
+app.include_router(material_requests.router, prefix="/api/material-requests", tags=["Material Requests"])
+app.include_router(auth.router,              prefix="/api/auth",              tags=["Auth"])
+app.include_router(admin.router,             prefix="/api/admin",             tags=["Admin"])
+# from app.routers import incidents, verification, analytics
 
 
 # ---------------------------------------------------------------------------

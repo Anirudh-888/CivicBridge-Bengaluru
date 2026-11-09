@@ -94,9 +94,13 @@ class ReportCreate(BaseModel):
     category: ComplaintCategory
     title: str = Field(..., min_length=5, max_length=200)
     description: Optional[str] = None
-    latitude: float = Field(..., ge=-90, le=90)
-    longitude: float = Field(..., ge=-180, le=180)
+    # Location is optional — citizens may not have GPS access
+    latitude: Optional[float] = Field(None, ge=-90, le=90)
+    longitude: Optional[float] = Field(None, ge=-180, le=180)
     address_text: Optional[str] = None
+    ward: Optional[str] = Field(None, max_length=150)
+    reporter_name: Optional[str] = Field(None, max_length=100)
+    reporter_phone: Optional[str] = Field(None, max_length=20)
     # session_token is sent in the request body so the backend can identify the user
     # PROTOTYPE: not a substitute for proper authentication
     session_token: str = Field(..., min_length=10, max_length=64)
@@ -104,6 +108,7 @@ class ReportCreate(BaseModel):
 
 class ReportRead(BaseModel):
     id: int
+    tracking_ref: Optional[str]
     user_id: int
     incident_id: Optional[int]
     category: ComplaintCategory
@@ -112,8 +117,64 @@ class ReportRead(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     address_text: Optional[str]
+    ward: Optional[str]
+    reporter_name: Optional[str]
     photo_paths: Optional[str]
     upvote_count: int = 0
+    progress_status: str = "SUBMITTED"
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class ReportStatusRead(BaseModel):
+    """Full status detail returned by GET /api/reports/{ref_id}."""
+    id: int
+    tracking_ref: Optional[str]
+    category: ComplaintCategory
+    title: str
+    description: Optional[str]
+    ward: Optional[str]
+    address_text: Optional[str]
+    progress_status: str
+    upvote_count: int = 0
+    created_at: datetime
+    # Derived display fields
+    department: Optional[str] = None
+    engineer_name: Optional[str] = None
+    expected_resolution: Optional[str] = None
+    activity_log: List[dict] = Field(default_factory=list)
+
+    model_config = {"from_attributes": True}
+
+
+# ---------------------------------------------------------------------------
+# Material request schemas
+# ---------------------------------------------------------------------------
+
+class MaterialRequestCreate(BaseModel):
+    """Submitted by an engineer to request materials for a repair job."""
+    session_token: str = Field(..., min_length=10, max_length=64)
+    assignment_id: Optional[int] = None
+    item_name: str = Field(..., min_length=2, max_length=200)
+    quantity: float = Field(..., gt=0)
+    unit: Optional[str] = Field(None, max_length=50)
+    estimated_cost: Optional[float] = Field(None, ge=0)
+    vendor_name: Optional[str] = Field(None, max_length=200)
+    notes: Optional[str] = None
+
+
+class MaterialRequestRead(BaseModel):
+    id: int
+    assignment_id: Optional[int]
+    session_token: str
+    item_name: str
+    quantity: float
+    unit: Optional[str]
+    estimated_cost: Optional[float]
+    vendor_name: Optional[str]
+    notes: Optional[str]
+    status: str
     created_at: datetime
 
     model_config = {"from_attributes": True}

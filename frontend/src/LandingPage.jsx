@@ -11,7 +11,7 @@ const COPY = {
     engineers: 'ENGINEERS', engineerNote: 'Inspect & Resolve',
     promise: 'REPORT. SOLVE. BUILD.', together: 'TOGETHER.',
     report: 'Report an Issue', explore: 'Explore Bengaluru',
-    nav: ['Home', 'Grievances', 'Grievance Status', 'Contact Us', 'About Us'],
+    nav: ['Home', 'Grievances', 'Grievance Status', 'Contact Us', 'Portal'],
     aria: 'Heliri Bengaluru civic engagement platform connecting citizens, engineers and government',
   },
   kn: {
@@ -20,7 +20,7 @@ const COPY = {
     engineers: 'ಇಂಜಿನಿಯರ್‌ಗಳು', engineerNote: 'ಪರಿಶೀಲಿಸಿ ಪರಿಹರಿಸಿ',
     promise: 'ವರದಿ. ಪರಿಹಾರ. ಅಭಿವೃದ್ಧಿ.', together: 'ಒಟ್ಟಾಗಿ.',
     report: 'ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ', explore: 'ಬೆಂಗಳೂರು ಅನ್ವೇಷಿಸಿ',
-    nav: ['ಮುಖಪುಟ', 'ದೂರುಗಳು', 'ದೂರಿನ ಸ್ಥಿತಿ', 'ಸಂಪರ್ಕಿಸಿ', 'ನಮ್ಮ ಬಗ್ಗೆ'],
+    nav: ['ಮುಖಪುಟ', 'ದೂರುಗಳು', 'ದೂರಿನ ಸ್ಥಿತಿ', 'ಸಂಪರ್ಕಿಸಿ', 'ಪೋರ್ಟಲ್'],
     aria: 'ನಾಗರಿಕರು, ಇಂಜಿನಿಯರ್‌ಗಳು ಮತ್ತು ಆಡಳಿತವನ್ನು ಒಗ್ಗೂಡಿಸುವ ಹೇಳಿರಿ ಬೆಂಗಳೂರು',
   },
 }
@@ -339,7 +339,7 @@ function LanguageSwitch({ language, onChange }) {
 
 function FloatingNavigation({ language }) {
   const labels = COPY[language].nav
-  const destinations = ['/', '/report', '/map', '/contact', '/about']
+  const destinations = ['/', '/report', '/map', '/contact', '/login']
   return (
     <nav className="hb-floating-nav" aria-label="Main navigation">
       {destinations.map((to, index) => (
@@ -416,6 +416,11 @@ export default function LandingPage() {
             <button type="button" className="hb-cta hb-cta-secondary" onClick={() => navigate('/map')}>
               <span className="hb-cta-icon" aria-hidden="true">⌖</span>
               <span>{t.explore}</span>
+              <span className="hb-cta-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" className="hb-cta hb-cta-portal" onClick={() => navigate('/login')}>
+              <span className="hb-cta-icon" aria-hidden="true">⊞</span>
+              <span>{language === 'kn' ? 'ಪೋರ್ಟಲ್' : 'Portal Access'}</span>
               <span className="hb-cta-arrow" aria-hidden="true">→</span>
             </button>
           </div>
