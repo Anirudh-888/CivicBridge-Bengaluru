@@ -1,0 +1,152 @@
+;
+; Archive created at 2026-11-10 14:38:56 UTC
+;     dbname: civicbridge
+;     TOC Entries: 142
+;     Compression: gzip
+;     Dump Version: 1.15-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 16.4 (Debian 16.4-1.pgdg110+2)
+;     Dumped by pg_dump version: 16.4 (Debian 16.4-1.pgdg110+2)
+;
+;
+; Selected TOC Entries:
+;
+11; 2615 19300 SCHEMA - tiger civicbridge
+12; 2615 19556 SCHEMA - tiger_data civicbridge
+10; 2615 19121 SCHEMA - topology civicbridge
+4815; 0 0 COMMENT - SCHEMA topology civicbridge
+4; 3079 19288 EXTENSION - fuzzystrmatch 
+4816; 0 0 COMMENT - EXTENSION fuzzystrmatch 
+2; 3079 18043 EXTENSION - postgis 
+4817; 0 0 COMMENT - EXTENSION postgis 
+5; 3079 19301 EXTENSION - postgis_tiger_geocoder 
+4818; 0 0 COMMENT - EXTENSION postgis_tiger_geocoder 
+3; 3079 19122 EXTENSION - postgis_topology 
+4819; 0 0 COMMENT - EXTENSION postgis_topology 
+2028; 1247 19840 TYPE public assignmentstatus civicbridge
+2022; 1247 19806 TYPE public complaintcategory civicbridge
+2025; 1247 19824 TYPE public incidentstatus civicbridge
+2016; 1247 19790 TYPE public userrole civicbridge
+2019; 1247 19798 TYPE public verificationstatus civicbridge
+299; 1259 19966 TABLE public assignments civicbridge
+298; 1259 19965 SEQUENCE public assignments_id_seq civicbridge
+4820; 0 0 SEQUENCE OWNED BY public assignments_id_seq civicbridge
+287; 1259 19861 TABLE public departments civicbridge
+286; 1259 19860 SEQUENCE public departments_id_seq civicbridge
+4821; 0 0 SEQUENCE OWNED BY public departments_id_seq civicbridge
+289; 1259 19871 TABLE public engineers civicbridge
+288; 1259 19870 SEQUENCE public engineers_id_seq civicbridge
+4822; 0 0 SEQUENCE OWNED BY public engineers_id_seq civicbridge
+295; 1259 19930 TABLE public incident_upvotes civicbridge
+294; 1259 19929 SEQUENCE public incident_upvotes_id_seq civicbridge
+4823; 0 0 SEQUENCE OWNED BY public incident_upvotes_id_seq civicbridge
+291; 1259 19893 TABLE public incidents civicbridge
+290; 1259 19892 SEQUENCE public incidents_id_seq civicbridge
+4824; 0 0 SEQUENCE OWNED BY public incidents_id_seq civicbridge
+303; 1259 20007 TABLE public inspection_evidence civicbridge
+302; 1259 20006 SEQUENCE public inspection_evidence_id_seq civicbridge
+4825; 0 0 SEQUENCE OWNED BY public inspection_evidence_id_seq civicbridge
+305; 1259 27893 TABLE public material_requests civicbridge
+304; 1259 27892 SEQUENCE public material_requests_id_seq civicbridge
+4826; 0 0 SEQUENCE OWNED BY public material_requests_id_seq civicbridge
+301; 1259 19991 TABLE public report_upvotes civicbridge
+300; 1259 19990 SEQUENCE public report_upvotes_id_seq civicbridge
+4827; 0 0 SEQUENCE OWNED BY public report_upvotes_id_seq civicbridge
+293; 1259 19909 TABLE public reports civicbridge
+292; 1259 19908 SEQUENCE public reports_id_seq civicbridge
+4828; 0 0 SEQUENCE OWNED BY public reports_id_seq civicbridge
+297; 1259 19946 TABLE public status_history civicbridge
+296; 1259 19945 SEQUENCE public status_history_id_seq civicbridge
+4829; 0 0 SEQUENCE OWNED BY public status_history_id_seq civicbridge
+285; 1259 19852 TABLE public users civicbridge
+284; 1259 19851 SEQUENCE public users_id_seq civicbridge
+4830; 0 0 SEQUENCE OWNED BY public users_id_seq civicbridge
+4554; 2604 19969 DEFAULT public assignments id civicbridge
+4548; 2604 19864 DEFAULT public departments id civicbridge
+4549; 2604 19874 DEFAULT public engineers id civicbridge
+4552; 2604 19933 DEFAULT public incident_upvotes id civicbridge
+4550; 2604 19896 DEFAULT public incidents id civicbridge
+4556; 2604 20010 DEFAULT public inspection_evidence id civicbridge
+4557; 2604 27896 DEFAULT public material_requests id civicbridge
+4555; 2604 19994 DEFAULT public report_upvotes id civicbridge
+4551; 2604 19912 DEFAULT public reports id civicbridge
+4553; 2604 19949 DEFAULT public status_history id civicbridge
+4547; 2604 19855 DEFAULT public users id civicbridge
+4801; 0 19966 TABLE DATA public assignments civicbridge
+4789; 0 19861 TABLE DATA public departments civicbridge
+4791; 0 19871 TABLE DATA public engineers civicbridge
+4797; 0 19930 TABLE DATA public incident_upvotes civicbridge
+4793; 0 19893 TABLE DATA public incidents civicbridge
+4805; 0 20007 TABLE DATA public inspection_evidence civicbridge
+4807; 0 27893 TABLE DATA public material_requests civicbridge
+4803; 0 19991 TABLE DATA public report_upvotes civicbridge
+4795; 0 19909 TABLE DATA public reports civicbridge
+4530; 0 18361 TABLE DATA public spatial_ref_sys civicbridge
+4799; 0 19946 TABLE DATA public status_history civicbridge
+4787; 0 19852 TABLE DATA public users civicbridge
+4534; 0 19307 TABLE DATA tiger geocode_settings civicbridge
+4535; 0 19639 TABLE DATA tiger pagc_gaz civicbridge
+4536; 0 19649 TABLE DATA tiger pagc_lex civicbridge
+4537; 0 19659 TABLE DATA tiger pagc_rules civicbridge
+4532; 0 19124 TABLE DATA topology topology civicbridge
+4533; 0 19136 TABLE DATA topology layer civicbridge
+4831; 0 0 SEQUENCE SET public assignments_id_seq civicbridge
+4832; 0 0 SEQUENCE SET public departments_id_seq civicbridge
+4833; 0 0 SEQUENCE SET public engineers_id_seq civicbridge
+4834; 0 0 SEQUENCE SET public incident_upvotes_id_seq civicbridge
+4835; 0 0 SEQUENCE SET public incidents_id_seq civicbridge
+4836; 0 0 SEQUENCE SET public inspection_evidence_id_seq civicbridge
+4837; 0 0 SEQUENCE SET public material_requests_id_seq civicbridge
+4838; 0 0 SEQUENCE SET public report_upvotes_id_seq civicbridge
+4839; 0 0 SEQUENCE SET public reports_id_seq civicbridge
+4840; 0 0 SEQUENCE SET public status_history_id_seq civicbridge
+4841; 0 0 SEQUENCE SET public users_id_seq civicbridge
+4842; 0 0 SEQUENCE SET topology topology_id_seq civicbridge
+4609; 2606 19973 CONSTRAINT public assignments assignments_pkey civicbridge
+4582; 2606 19868 CONSTRAINT public departments departments_name_key civicbridge
+4584; 2606 19866 CONSTRAINT public departments departments_pkey civicbridge
+4587; 2606 19878 CONSTRAINT public engineers engineers_pkey civicbridge
+4589; 2606 19880 CONSTRAINT public engineers engineers_user_id_key civicbridge
+4600; 2606 19935 CONSTRAINT public incident_upvotes incident_upvotes_pkey civicbridge
+4593; 2606 19900 CONSTRAINT public incidents incidents_pkey civicbridge
+4618; 2606 20014 CONSTRAINT public inspection_evidence inspection_evidence_pkey civicbridge
+4623; 2606 27900 CONSTRAINT public material_requests material_requests_pkey civicbridge
+4614; 2606 19996 CONSTRAINT public report_upvotes report_upvotes_pkey civicbridge
+4598; 2606 19916 CONSTRAINT public reports reports_pkey civicbridge
+4607; 2606 19953 CONSTRAINT public status_history status_history_pkey civicbridge
+4604; 2606 19937 CONSTRAINT public incident_upvotes uq_incident_upvote civicbridge
+4616; 2606 19998 CONSTRAINT public report_upvotes uq_report_upvote civicbridge
+4580; 2606 19857 CONSTRAINT public users users_pkey civicbridge
+4591; 1259 19906 INDEX public idx_incidents_location civicbridge
+4595; 1259 19927 INDEX public idx_reports_location civicbridge
+4610; 1259 19989 INDEX public ix_assignments_id civicbridge
+4585; 1259 19869 INDEX public ix_departments_id civicbridge
+4590; 1259 19891 INDEX public ix_engineers_id civicbridge
+4601; 1259 19944 INDEX public ix_incident_upvotes_id civicbridge
+4602; 1259 19943 INDEX public ix_incident_upvotes_session_token civicbridge
+4594; 1259 19907 INDEX public ix_incidents_id civicbridge
+4619; 1259 20020 INDEX public ix_inspection_evidence_id civicbridge
+4620; 1259 27907 INDEX public ix_material_requests_id civicbridge
+4621; 1259 27906 INDEX public ix_material_requests_session_token civicbridge
+4611; 1259 20004 INDEX public ix_report_upvotes_id civicbridge
+4612; 1259 20005 INDEX public ix_report_upvotes_session_token civicbridge
+4596; 1259 19928 INDEX public ix_reports_id civicbridge
+4605; 1259 19964 INDEX public ix_status_history_id civicbridge
+4577; 1259 19859 INDEX public ix_users_id civicbridge
+4578; 1259 19858 INDEX public ix_users_session_token civicbridge
+4632; 2606 19979 FK CONSTRAINT public assignments assignments_engineer_id_fkey civicbridge
+4633; 2606 19974 FK CONSTRAINT public assignments assignments_incident_id_fkey civicbridge
+4634; 2606 19984 FK CONSTRAINT public assignments assignments_verified_by_user_id_fkey civicbridge
+4624; 2606 19881 FK CONSTRAINT public engineers engineers_user_id_fkey civicbridge
+4625; 2606 19886 FK CONSTRAINT public engineers engineers_verified_by_user_id_fkey civicbridge
+4629; 2606 19938 FK CONSTRAINT public incident_upvotes incident_upvotes_incident_id_fkey civicbridge
+4626; 2606 19901 FK CONSTRAINT public incidents incidents_department_id_fkey civicbridge
+4636; 2606 20015 FK CONSTRAINT public inspection_evidence inspection_evidence_assignment_id_fkey civicbridge
+4637; 2606 27901 FK CONSTRAINT public material_requests material_requests_assignment_id_fkey civicbridge
+4635; 2606 19999 FK CONSTRAINT public report_upvotes report_upvotes_report_id_fkey civicbridge
+4627; 2606 19922 FK CONSTRAINT public reports reports_incident_id_fkey civicbridge
+4628; 2606 19917 FK CONSTRAINT public reports reports_user_id_fkey civicbridge
+4630; 2606 19959 FK CONSTRAINT public status_history status_history_changed_by_user_id_fkey civicbridge
+4631; 2606 19954 FK CONSTRAINT public status_history status_history_incident_id_fkey civicbridge
