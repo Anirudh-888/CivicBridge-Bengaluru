@@ -15,10 +15,11 @@
   width: 100%;
   min-height: 100vh;
   min-height: 100svh;
+  height: 100vh;
+  height: 100svh;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
   color: var(--hb-cream);
   background: #090608;
   font-family: "Segoe UI", "Nirmala UI", system-ui, sans-serif;
@@ -107,10 +108,6 @@
   line-height: 1.12;
 }
 .hb-corner-brand:hover { text-decoration: none; }
-.hb-corner-brand img {
-  height: clamp(44px, 6.5vw, 72px) !important;
-  width: auto !important;
-}
 .hb-brand-mark {
   width: 38px;
   height: 38px;
@@ -171,9 +168,9 @@
   width: min(1600px, 100%);
   margin: 0 auto;
   display: grid;
-  grid-template-rows: auto minmax(240px, 1fr) auto;
+  grid-template-rows: auto minmax(310px, 1fr) auto;
   min-height: 0;
-  padding: 0 clamp(8px, 1.5vw, 24px);
+  padding: 0 clamp(8px, 1.1vw, 18px);
 }
 
 .hb-brand-reveal {
@@ -228,7 +225,7 @@
 
 .hb-map-stage {
   position: relative;
-  min-height: 240px;
+  min-height: 310px;
   height: 100%;
   width: 100%;
   margin: 0 auto;
@@ -243,9 +240,8 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: min(1350px, 100%);
-  height: auto;
-  max-height: 100%;
+  max-width: 1350px;
+  height: 100%;
   display: block;
   margin: 0 auto;
   overflow: visible;
@@ -254,7 +250,7 @@
 /* Vidhana Soudha HTML Image Behind Map Positioning */
 .hb-vs-image-wrap {
   position: absolute;
-  top: clamp(-4%, -2vw, 2%);
+  top: -4%; /* Moved higher up so it sits proudly above/behind the map peak */
   left: 0;
   width: 100%;
   display: flex;
@@ -270,10 +266,10 @@
 }
 
 .hb-vs-asset {
-  width: clamp(130px, 31vw, 430px);
+  width: min(440px, 38vw);
   height: auto;
   object-fit: contain;
-  margin-left: clamp(-32px, -2vw, -8px);
+  margin-left: -35px; /* Shifts the building slightly to the left */
   filter: drop-shadow(0 10px 20px rgba(228, 185, 62, 0.35));
 }
 /* Animations */
@@ -517,10 +513,24 @@
 }
 
 @media (max-width: 1200px) {
-  .hb-main { grid-template-rows: auto minmax(220px, 1fr) auto; }
-  .hb-nav-link { padding-inline: 14px; font-size: 13px; }
+  .hb-main { grid-template-rows: auto minmax(290px, 1fr) auto; }
+  .hb-nav-link { padding-inline: 12px; font-size: 12.5px; }
   .hb-nav-number { display: none; }
-  .hb-cta { min-width: 190px; }
+}
+
+@media (min-width: 901px) and (max-height: 670px) {
+  .heliri-landing {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .hb-map-stage {
+    min-height: 290px;
+  }
+  .hb-map-svg {
+    height: clamp(290px, 52vh, 460px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -528,9 +538,12 @@
     height: auto;
     min-height: 100svh;
     grid-template-rows: auto auto auto auto;
+    overflow-x: hidden;
+    overflow-y: auto;
     padding-bottom: max(6px, env(safe-area-inset-bottom));
   }
   .hb-header { min-height: 58px; padding: 8px 16px; }
+  .hb-corner-brand img { height: 52px !important; width: auto !important; }
   .hb-main {
     grid-template-rows: auto auto auto;
     gap: 6px;
@@ -550,6 +563,10 @@
     transform: none;
   }
   .hb-vs-image-wrap { top: 2%; }
+  .hb-vs-asset {
+    width: clamp(180px, 32vw, 310px);
+    margin-left: clamp(-24px, -2vw, -10px);
+  }
   .hb-cta-row { width: min(680px, 100%); gap: 10px; padding: 0 8px; }
   .hb-cta {
     min-width: 0;
