@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import * as mapData from './bengaluruMapData'
 import './LandingPage.css'
 import vidhanaSoudhaImg from './assets/vidhana_soudha.png';
+import heliriLogoImg from './assets/heliri_logo.png';
 
 const COPY = {
   en: {
@@ -36,7 +37,7 @@ const FULL_BENGALURU_WARDS = `${rawBaseWards} ${rawPieceWards}`.trim();
 function BrandMark() {
   return (
     <img 
-      src="/src/assets/heliri_logo.png" 
+      src={heliriLogoImg} 
       alt="Heliri Bengaluru Logo" 
       style={{ height: '72px', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 0 10px rgba(255, 229, 0, 0.4))' }} 
     />
