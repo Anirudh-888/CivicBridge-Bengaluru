@@ -134,14 +134,7 @@ function LoginForm({ role, demoCreds, onSuccess }) {
           {demoCreds.map(c => (
             <button key={c.id} type="button"
               onClick={() => { setEmpId(c.id); setPin(c.pin); setErr(null) }}
-              style={{
-                background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,229,0,0.12)',
-                borderRadius: 8, padding: '0.4rem 0.75rem', cursor: 'pointer', textAlign: 'left',
-                color: 'rgba(255,247,232,0.65)', fontSize: '0.78rem', fontFamily: 'inherit',
-                transition: 'background 0.15s',
-              }}
-              onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,229,0,0.06)'}
-              onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}>
+              className="hb-demo-cred-btn">
               <span style={{ color: '#FFE500', fontWeight: 700 }}>{c.id}</span>
               &nbsp;/&nbsp;PIN: {c.pin}&nbsp;&nbsp;
               <span style={{ color: 'rgba(255,247,232,0.35)' }}>{c.name}{c.ward ? ` · ${c.ward}` : ''}</span>

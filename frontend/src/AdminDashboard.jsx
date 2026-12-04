@@ -70,11 +70,11 @@ function ReportsTab({ lang }) {
   return (
     <div>
       <div style={{ display:'flex', gap:'0.6rem', marginBottom:'1rem', flexWrap:'wrap', alignItems:'center' }}>
-        <select className="hb-select" style={{ maxWidth:170 }} value={filterS} onChange={e => setFilterS(e.target.value)}>
+        <select className="hb-select" style={{ flex:'1 1 150px', maxWidth:190 }} value={filterS} onChange={e => setFilterS(e.target.value)}>
           <option value="">All statuses</option>
           {ALL_STATUSES.map(s => <option key={s} value={s}>{s.replace('_',' ')}</option>)}
         </select>
-        <input className="hb-input" style={{ maxWidth:200 }} placeholder="Filter by ward..."
+        <input className="hb-input" style={{ flex:'1 1 170px', maxWidth:240 }} placeholder="Filter by ward..."
           value={filterW} onChange={e => setFilterW(e.target.value)} />
         <span style={{ fontSize:'0.78rem', color:'rgba(255,247,232,0.4)' }}>{reports.length} reports</span>
       </div>
@@ -89,7 +89,7 @@ function ReportsTab({ lang }) {
       {err     && <div style={{ color:'#f87171', padding:'1rem' }}>{err}</div>}
 
       {!loading && !err && (
-        <div style={{ overflowX:'auto' }}>
+        <div className="hb-table-wrap">
           <table className="hb-table">
             <thead>
               <tr>
@@ -291,7 +291,7 @@ function FundTab({ sess, lang }) {
       <div className="hb-card hb-card-gold" style={{ marginBottom:'1.25rem' }}>
         <p className="hb-section-label">Allocate Funds</p>
         <form onSubmit={allocate} noValidate>
-          <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0 0.75rem' }}>
+          <div className="hb-grid-2">
             <div className="hb-field">
               <label className="hb-label">Ward *</label>
               <input className="hb-input" value={form.ward} onChange={e => setForm(p=>({...p,ward:e.target.value}))}
@@ -419,7 +419,7 @@ export default function AdminDashboard() {
             {sess.display_name} &bull; {sess.extra?.dept || 'Government'}
           </p>
         </div>
-        <div style={{ marginLeft:'auto', display:'flex', gap:'0.5rem', alignItems:'center' }}>
+        <div className="hb-header-actions">
           <button className="hb-btn-ghost" style={{ fontSize:'0.75rem', padding:'0.2rem 0.6rem' }}
             onClick={() => setLang(l=>l==='en'?'kn':'en')}>
             {lang==='en'?'\\u0c95\\u0ca8\\u0ccd\\u0ca8\\u0ca1':'EN'}
@@ -429,7 +429,7 @@ export default function AdminDashboard() {
         </div>
       </header>
 
-      <div style={{ maxWidth:1000, margin:'1.5rem auto', padding:'0 1.25rem' }}>
+      <div className="hb-container-lg">
         <div className="hb-tabs" style={{ marginBottom:'1.2rem' }}>
           {tabs.map(t => (
             <button key={t.key} className={`hb-tab ${tab===t.key?'active':''}`} onClick={()=>setTab(t.key)}>

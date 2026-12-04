@@ -178,13 +178,12 @@ export default function ReportIssuePage() {
         </button>
       </header>
 
-      <form onSubmit={handleSubmit} noValidate
-        style={{ maxWidth: 640, margin: '2rem auto', padding: '0 1.25rem 3rem 1.25rem' }}>
+      <form onSubmit={handleSubmit} noValidate className="hb-container-sm">
 
         {/* ── Grievance details ── */}
         <div className="hb-card" style={{ marginBottom: '1.25rem' }}>
           <p className="hb-section-label">Grievance Details</p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 1rem' }}>
+          <div className="hb-grid-2">
             <div className="hb-field">
               <label className="hb-label">{t.category}</label>
               <select className="hb-select" value={form.category} onChange={e => set('category', e.target.value)}>
@@ -262,7 +261,7 @@ export default function ReportIssuePage() {
         {/* ── Contact (optional) ── */}
         <div className="hb-card" style={{ marginBottom: '1.5rem' }}>
           <p className="hb-section-label">Contact (Optional)</p>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0 1rem' }}>
+          <div className="hb-grid-2">
             <div className="hb-field">
               <label className="hb-label">{t.name}</label>
               <input className="hb-input" type="text" placeholder="Your name"
@@ -288,7 +287,8 @@ export default function ReportIssuePage() {
         )}
 
         <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button className="hb-btn-primary" type="submit" disabled={submitting} style={{ minWidth: 200 }}>
+          <button className="hb-btn-primary" type="submit" disabled={submitting}
+            style={{ width: 'min(100%, 260px)', justifyContent: 'center' }}>
             {submitting
               ? <>
                   <span style={{

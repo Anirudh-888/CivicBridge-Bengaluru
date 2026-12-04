@@ -67,7 +67,7 @@ function MatReqForm({ reportId, onClose }) {
   return (
     <form onSubmit={submit} noValidate>
       <p className="hb-section-label">New Material Request</p>
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0 0.75rem' }}>
+      <div className="hb-grid-2">
         <div className="hb-field" style={{ gridColumn:'1 / -1' }}>
           <label className="hb-label">Item Name *</label>
           <input className="hb-input" value={form.item_name} onChange={e => setForm(p=>({...p,item_name:e.target.value}))}
@@ -259,7 +259,7 @@ export default function EngineerDashboard() {
             {sess.display_name} &bull; {sess.extra?.ward || 'All wards'}
           </p>
         </div>
-        <div style={{ marginLeft:'auto', display:'flex', gap:'0.5rem', alignItems:'center' }}>
+        <div className="hb-header-actions">
           <button className="hb-btn-ghost" style={{ fontSize:'0.75rem', padding:'0.2rem 0.6rem' }}
             onClick={() => setLang(l=>l==='en'?'kn':'en')}>
             {lang==='en'?'\\u0c95\\u0ca8\\u0ccd\\u0ca8\\u0ca1':'EN'}
@@ -269,10 +269,10 @@ export default function EngineerDashboard() {
         </div>
       </header>
 
-      <div style={{ maxWidth:900, margin:'1.5rem auto', padding:'0 1.25rem' }}>
+      <div className="hb-container-md">
 
         {/* Metrics */}
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(130px,1fr))', gap:'0.85rem', marginBottom:'1.5rem' }}>
+        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(125px,1fr))', gap:'0.85rem', marginBottom:'1.5rem' }}>
           {[
             { label: lang==='en'?'Open Issues':'\\u0ca4\\u0cc6\\u0cb0\\u0cc6\\u0ca6 \\u0cb8\\u0cae\\u0cb8\\u0ccd\\u0caf\\u0cc6', value: metrics.open, color: '#DA291C' },
             { label: lang==='en'?'In My Queue':'\\u0ca8\\u0ca8\\u0ccd\\u0ca8 \\u0c95\\u0ccd\\u0caf\\u0cc2\\u0ca8\\u0cb2\\u0ccd\\u0cb2\\u0cbf', value: metrics.assigned, color: '#FFE500' },

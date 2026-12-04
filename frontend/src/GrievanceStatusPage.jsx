@@ -81,14 +81,14 @@ export default function GrievanceStatusPage() {
         </button>
       </header>
 
-      <div style={{ maxWidth: 620, margin: '2rem auto', padding: '0 1.25rem' }}>
+      <div className="hb-container-sm">
 
         {/* Lookup form */}
         <div className="hb-card hb-glow-gold" style={{ marginBottom: '1.5rem' }}>
           <p className="hb-section-label">Enter Tracking ID</p>
-          <form onSubmit={handleLookup} style={{ display: 'flex', gap: '0.75rem' }}>
+          <form onSubmit={handleLookup} style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <input
-              className="hb-input" style={{ flex: 1 }}
+              className="hb-input" style={{ flex: '1 1 200px', minWidth: 0 }}
               value={input}
               onChange={e => setInput(e.target.value)}
               placeholder="HB-2026-XXXXX"
@@ -168,7 +168,7 @@ export default function GrievanceStatusPage() {
                 </p>
               )}
               <hr className="hb-divider" />
-              <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '1rem 1.75rem', flexWrap: 'wrap' }}>
                 <div className="hb-metric">
                   <span className="hb-metric-label">Submitted</span>
                   <span style={{ color: '#fff7e8', fontSize: '0.9rem', fontWeight: 600 }}>

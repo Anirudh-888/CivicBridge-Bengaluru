@@ -95,13 +95,8 @@ export default function EngineerLoginPage() {
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
               {DEMO_CREDS.map(c => (
-                <button key={c.id} onClick={() => quickLogin(c)}
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,229,0,0.12)',
-                    borderRadius: 8, padding: '0.45rem 0.8rem', cursor: 'pointer', textAlign: 'left',
-                    color: 'rgba(255,247,232,0.65)', fontSize: '0.8rem', fontFamily: 'inherit',
-                    transition: 'background 0.15s' }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,229,0,0.06)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}>
+                <button key={c.id} type="button" onClick={() => quickLogin(c)}
+                  className="hb-demo-cred-btn">
                   <span style={{ color: '#FFE500', fontWeight: 700 }}>{c.id}</span>
                   &nbsp;/&nbsp;PIN: {c.pin}&nbsp;&nbsp;
                   <span style={{ color: 'rgba(255,247,232,0.4)' }}>{c.name} &bull; {c.ward}</span>

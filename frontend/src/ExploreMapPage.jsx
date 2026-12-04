@@ -118,10 +118,10 @@ export default function ExploreMapPage() {
         </button>
       </header>
 
-      <div style={{ maxWidth: 1040, margin: '0 auto', padding: '1.5rem 1.25rem' }}>
+      <div className="hb-container-lg">
 
         {/* City metrics row */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '0.85rem', marginBottom: '1.5rem' }}>
           {[
             { label: 'Open Issues',    value: totals.open,     note: 'Across 20 wards' },
             { label: 'Resolved',       value: totals.resolved, note: 'Last 30 days'    },
@@ -139,15 +139,9 @@ export default function ExploreMapPage() {
         </div>
 
         {/* Tabs */}
-        <div style={{ display: 'flex', gap: '0', borderBottom: '1px solid rgba(255,229,0,0.12)', marginBottom: '1.25rem' }}>
+        <div className="hb-tabs" style={{ marginBottom: '1.25rem' }}>
           {['overview','map','recent'].map(t => (
-            <button key={t} onClick={() => setTab(t)} style={{
-              background: 'none', border: 'none', cursor: 'pointer',
-              padding: '0.5rem 1.1rem', fontSize: '0.85rem', fontWeight: tab === t ? 700 : 400,
-              color: tab === t ? '#FFE500' : 'rgba(255,247,232,0.45)',
-              borderBottom: tab === t ? '2px solid #FFE500' : '2px solid transparent',
-              textTransform: 'capitalize',
-            }}>
+            <button key={t} onClick={() => setTab(t)} className={`hb-tab ${tab === t ? 'active' : ''}`}>
               {t === 'overview' ? 'Ward Stats' : t === 'map' ? 'City Map' : 'Recent Reports'}
             </button>
           ))}
@@ -157,12 +151,12 @@ export default function ExploreMapPage() {
         {tab === 'overview' && (
           <div className="hb-card">
             <div style={{ display: 'flex', gap: '0.75rem', marginBottom: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
-              <input className="hb-input" style={{ flex: 1, minWidth: 180, maxWidth: 280 }}
-                placeholder="Search ward\u2026" value={search} onChange={e => setSearch(e.target.value)} />
+              <input className="hb-input" style={{ flex: '1 1 200px', minWidth: 0, maxWidth: 320 }}
+                placeholder="Search ward…" value={search} onChange={e => setSearch(e.target.value)} />
               <span style={{ fontSize: '0.78rem', color: 'rgba(255,247,232,0.4)' }}>{filtered.length} wards</span>
             </div>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <div className="hb-table-wrap">
+              <table className="hb-table">
                 <thead>
                   <tr style={{ borderBottom: '1px solid rgba(255,229,0,0.12)' }}>
                     <SortHdr k="name"     label="WARD NAME" />
@@ -195,7 +189,7 @@ export default function ExploreMapPage() {
             <p className="hb-section-label" style={{ textAlign: 'left' }}>Bengaluru City Boundary</p>
             <div style={{ background: 'rgba(0,0,0,0.4)', borderRadius: 10, padding: '1rem', overflow: 'hidden' }}>
               <svg viewBox={`0 0 ${W} ${H}`} xmlns="http://www.w3.org/2000/svg"
-                style={{ width: '100%', maxHeight: '60vh', display: 'block', margin: '0 auto' }}
+                style={{ width: '100%', height: 'auto', maxHeight: '60vh', display: 'block', margin: '0 auto' }}
                 aria-label="Bengaluru city boundary map">
                 <defs>
                   <filter id="mapGlowEx" x="-10%" y="-10%" width="120%" height="120%">
